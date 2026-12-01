@@ -21,7 +21,6 @@ public class UserController {
     public String showForm(Model model) {
 
         model.addAttribute("user", new User("", ""));
-        model.addAttribute("users", service.findAll());
 
         return "register";
     }
@@ -37,8 +36,6 @@ public class UserController {
             model.addAttribute("error",
                     "Todos los campos son obligatorios");
 
-            model.addAttribute("users", service.findAll());
-
             return "register";
         }
 
@@ -46,8 +43,6 @@ public class UserController {
 
             model.addAttribute("error",
                     "Ese correo ya está registrado");
-
-            model.addAttribute("users", service.findAll());
 
             return "register";
         }

@@ -34,17 +34,6 @@ button{
     color:red;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:20px;
-}
-
-th,td{
-    border:1px solid #ddd;
-    padding:8px;
-}
-
 </style>
 
 </head>
@@ -81,27 +70,7 @@ Registrar usuario
 
 </form>
 
-<h2>Usuarios registrados</h2>
-
-<table>
-
-<tr>
-<th>ID</th>
-<th>Nombre</th>
-<th>Email</th>
-</tr>
-
-<tr th:each="user : ${users}">
-
-<td th:text="${user.id}"></td>
-
-<td th:text="${user.name}"></td>
-
-<td th:text="${user.email}"></td>
-
-</tr>
-
-</table>
+<p><a th:href="@{/users}">Consultar usuarios registrados</a></p>
 
 </div>
 
