@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios registrados</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { width: 600px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Usuarios registrados</h1>
+
+    <p th:if="${#lists.isEmpty(users)}">No hay usuarios registrados</p>
+
+    <table th:unless="${#lists.isEmpty(users)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.email}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/register}">Volver al registro</a></p>
+</div>
+</body>
+</html>
