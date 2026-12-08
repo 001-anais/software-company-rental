@@ -106,3 +106,35 @@ Pending.
 ## Milestone 3 - Quality and Maintenance
 
 Pending.
+
+## Additional use - Unit tests for user registration (Session 6)
+
+### Date
+
+2026-12-08
+
+### Activity
+
+Design and implementation of the first unit tests for `UserService.register`.
+
+### Tool
+
+Claude, as a support tool (no agent was used).
+
+### Context Provided
+
+The registration rules, the Quality Plan and the test design techniques from the course material.
+
+### Team Review
+
+- Accepted: the test cases (valid, blank, duplicated and boundary values) and the Mockito approach.
+- Modified: the case selection was decided by the responsible person; the email case-sensitivity case was left as a justified pending item.
+
+### Verification
+
+- `.\mvnw.cmd verify`: BUILD SUCCESS, 7 tests, 0 failures.
+- Green, red, green check: removing the duplicate-email check made the corresponding test fail.
+
+### Final Decision
+
+Tests integrated. Documented in `docs/testing/TEST_PLAN.md`.
