@@ -31,23 +31,12 @@ public class UserController {
             @RequestParam String email,
             Model model) {
 
-        if (name.isBlank() || email.isBlank()) {
-
-            model.addAttribute("error",
-                    "Todos los campos son obligatorios");
-
+        try {
+            service.register(name, email);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
             return "register";
         }
-
-        if (service.existsByEmail(email)) {
-
-            model.addAttribute("error",
-                    "Ese correo ya está registrado");
-
-            return "register";
-        }
-
-        service.save(new User(name, email));
 
         return "redirect:/register";
     }

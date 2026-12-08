@@ -20,6 +20,22 @@ public class UserService {
         return repository.findByEmail(email).isPresent();
     }
 
+    public User register(String name, String email) {
+
+        if (name == null || name.isBlank()
+                || email == null || email.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Todos los campos son obligatorios");
+        }
+
+        if (existsByEmail(email)) {
+            throw new IllegalArgumentException(
+                    "Ese correo ya está registrado");
+        }
+
+        return repository.save(new User(name, email));
+    }
+
     public User save(User user) {
         return repository.save(user);
     }
